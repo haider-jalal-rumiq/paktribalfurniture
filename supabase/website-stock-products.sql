@@ -1,8 +1,10 @@
 -- Website stock products: 49 products from the stock photos.
 --
 -- Before running this:
---   1. In Supabase, open Storage > product-images and create a folder named website-stock.
---   2. Upload the WebP photos from the website-stock-webp folder in the project into it.
+--   1. In Supabase, open Storage and create a bucket named website-stock. Make it public:
+--      the site shows these photos to visitors who are not signed in.
+--   2. Upload the WebP photos from the website-stock-webp folder in the project into the
+--      top level of that bucket (no subfolder).
 --   3. Replace YOUR-PROJECT-REF in the photo_base line below with your project reference
 --      (the part before .supabase.co in the Project URL under Project Settings > API).
 --
@@ -11,7 +13,7 @@
 
 do $$
 declare
-  photo_base constant text := 'https://YOUR-PROJECT-REF.supabase.co/storage/v1/object/public/product-images/website-stock/';
+  photo_base constant text := 'https://YOUR-PROJECT-REF.supabase.co/storage/v1/object/public/website-stock/';
 begin
   insert into public.products (name, slug, category_slug, short_description, description, wood_types, dimensions, price_note, image_urls, featured, published)
   values

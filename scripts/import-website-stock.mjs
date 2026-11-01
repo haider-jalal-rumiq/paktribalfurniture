@@ -4,7 +4,7 @@
 //       Dry run: checks the manifest, converts every photo, and writes nothing.
 //
 //   node --env-file=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-website-stock.mjs --apply
-//       Uploads the photos to the product-images bucket and inserts the products as published.
+//       Uploads the photos to the website-stock bucket and inserts the products as published.
 //
 // Applying needs NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. The service role key
 // bypasses row level security, so this runs only from a trusted machine. A product whose slug
@@ -21,7 +21,8 @@ import { categories } from "../src/content/catalog.ts";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MANIFEST = path.join(ROOT, "scripts/website-stock-products.json");
 const PHOTO_DIR = path.join(ROOT, "public/images/website-stock");
-const BUCKET = "product-images";
+// Must be public: the product pages show these photos to visitors who are not signed in.
+const BUCKET = "website-stock";
 const MAX_EDGE = 1400;
 const MAX_PHOTOS_PER_PRODUCT = 12;
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -86,7 +87,7 @@ async function publish(products, converted) {
     const imageUrls = [];
     let uploadFailed = false;
     for (const [index, fileName] of product.images.entries()) {
-      const storagePath = `website-stock/${product.slug}-${index + 1}.webp`;
+      const storagePath = `${product.slug}-${index + 1}.webp`;
       const { error } = await supabase.storage.from(BUCKET).upload(storagePath, converted.get(fileName), { contentType: "image/webp", upsert: false });
       if (error) {
         console.error("Could not upload photo", { slug: product.slug, file: fileName, message: error.message });
