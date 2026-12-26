@@ -51,3 +51,5 @@ node_modules.orphan/
 # Raw stock photos: scripts/import-website-stock.mjs converts them to WebP
 # for Supabase Storage, so the originals must never be committed or deployed.
 /public/images/website-stock/
+# WebP copies made for uploading by hand (see supabase/website-stock-products.sql).
+/website-stock-webp/
