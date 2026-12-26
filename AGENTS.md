@@ -89,7 +89,8 @@ project.
 --color-wash        #eef1ec   hover fill
 ```
 
-**Type**: Cormorant Garamond (display, `font-display`) + Manrope (body). Fluid
+**Type**: Cormorant Garamond (display, `font-display`) + Manrope (body), served from
+`src/app/fonts` — do not switch back to `next/font/google`, it can fail the build. Fluid
 `clamp()` scale, `--text-xs` … `--text-5xl`. One `<h1>` per page.
 
 **Light mode only**, as requested by the owner. White canvas/surface tokens and

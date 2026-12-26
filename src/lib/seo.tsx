@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { categories, getCategory } from "@/content/catalog";
 import { site, woodTypes } from "@/content/site";
-import type { Product } from "@/types/database";
+import type { CatalogProduct, Product } from "@/types/database";
 
 /** Shown when a page has no photo of its own. 1200 x 630 is the size social previews expect. */
 export const DEFAULT_SOCIAL_IMAGE = "/images/social/og-default.jpg";
@@ -121,7 +121,7 @@ export function productSchema(product: Product): Record<string, unknown> {
 }
 
 /** The products on a collection page, in the order the page shows them. */
-export function productListSchema(products: readonly Product[]): Record<string, unknown> {
+export function productListSchema(products: readonly CatalogProduct[]): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",

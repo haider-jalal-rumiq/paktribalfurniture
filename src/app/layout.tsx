@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 
 import { ChromeGate } from "@/components/layout/chrome-gate";
@@ -10,17 +10,21 @@ import { DEFAULT_SOCIAL_IMAGE, JsonLd, organizationSchema, websiteSchema } from 
 
 import "./globals.css";
 
-const manrope = Manrope({
+// Fonts live in the repository because next/font/google sometimes fails the build:
+// Google can return font URLs without a file extension, which Next.js cannot parse.
+const manrope = localFont({
+  src: "./fonts/manrope-latin.woff2",
   variable: "--font-manrope",
-  subsets: ["latin"],
   display: "swap",
+  weight: "200 800",
 });
 
-const cormorant = Cormorant_Garamond({
+const cormorant = localFont({
+  src: "./fonts/cormorant-garamond-latin.woff2",
   variable: "--font-cormorant",
-  subsets: ["latin"],
   display: "swap",
-  weight: ["500", "600", "700"],
+  weight: "500 700",
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata: Metadata = {
